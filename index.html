@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>영양소 분리수거 대작전: 마스터 클래스</title>
+    
+    <!-- Link to Custom Stylesheet -->
+    <link rel="stylesheet" href="style.css" />
+    
+    <!-- Tailwind Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Jua', '"Nanum Gothic"', 'sans-serif'],
+              game: ['Jua', 'sans-serif'],
+            }
+          }
+        }
+      }
+    </script>
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body class="bg-gradient-to-br from-slate-50 via-indigo-50/30 to-blue-50/50 min-h-screen text-slate-800 relative overflow-x-hidden select-none">
+
+    <!-- MAIN GAMEWRAPPER CONTAINER -->
+    <div class="max-w-6xl mx-auto px-4 py-6 min-h-screen flex flex-col justify-between">
+
+      <!-- START SCREEN (대기실 / 가이드) -->
+      <div id="start-screen" class="my-auto max-w-2xl mx-auto w-full bg-white/90 border-4 border-indigo-400 rounded-3xl p-8 shadow-2xl animate-pop text-center">
+        <!-- Badge -->
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-black bg-indigo-100 text-indigo-700 tracking-wider uppercase font-game">
+          <i data-lucide="award" class="w-4 h-4"></i> 중학교 기술·가정(가정) & 영양 교육 심화과정
+        </span>
+        
+        <h1 class="text-4xl md:text-5xl font-black text-indigo-600 mt-4 tracking-tight leading-none font-game">
+          영양소 분리수거 대작전:<br/>
+          <span class="text-indigo-800 text-3xl md:text-4xl">마스터 클래스 🌟</span>
+        </h1>
+        
+        <p class="text-slate-600 text-sm mt-3 max-w-md mx-auto leading-relaxed">
+          6대 영양소 대분류를 넘어, 세부 하위 카테고리(소분류)까지 완벽하게 매칭하는 중학교 기술·가정 및 영양 교육 2단계 심화 학습용 디지털 러닝 게임입니다.
+        </p>
+
+        <!-- Instruction Steps Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-8 text-left">
+          <!-- Step 1 -->
+          <div class="bg-slate-50 border border-slate-200/80 p-4 rounded-2xl flex gap-3">
+            <div class="w-10 h-10 rounded-full bg-indigo-500 text-white flex items-center justify-center font-bold font-game text-lg shrink-0">1</div>
+            <div>
+              <h3 class="font-extrabold text-sm text-slate-800">2단계 확장 분류 시스템</h3>
+              <p class="text-[11px] text-slate-500 mt-1 leading-normal">
+                떨어지는 식품 카드를 메인 포털(바구니)로 드래그하면, 슈욱 비밀의 방이 열립니다. 올바른 소분류 방에 골인시키세요!
+              </p>
+            </div>
+          </div>
+          <!-- Step 2 -->
+          <div class="bg-slate-50 border border-slate-200/80 p-4 rounded-2xl flex gap-3">
+            <div class="w-10 h-10 rounded-full bg-amber-500 text-white flex items-center justify-center font-bold font-game text-lg shrink-0">2</div>
+            <div>
+              <h3 class="font-extrabold text-sm text-slate-800">연속 콤보 & 더블 버프</h3>
+              <p class="text-[11px] text-slate-500 mt-1 leading-normal">
+                동일한 소분류 방에 연속 3번 성공 시 "탄수화물 파워!" 등의 이펙트와 함께 점수 2배 획득 버프가 주어집니다.
+              </p>
+            </div>
+          </div>
+          <!-- Step 3 -->
+          <div class="bg-slate-50 border border-slate-200/80 p-4 rounded-2xl flex gap-3">
+            <div class="w-10 h-10 rounded-full bg-emerald-500 text-white flex items-center justify-center font-bold font-game text-lg shrink-0">3</div>
+            <div>
+              <h3 class="font-extrabold text-sm text-slate-800">비타민D + 칼슘 시너지</h3>
+              <p class="text-[11px] text-slate-500 mt-1 leading-normal">
+                말린 표고버섯(비타민D) 분류 성공 즉시 우유, 멸치(칼슘)를 연속 안착시키면 "뼈 건강 강화! +500점" 보너스!
+              </p>
+            </div>
+          </div>
+          <!-- Step 4 -->
+          <div class="bg-slate-50 border border-slate-200/80 p-4 rounded-2xl flex gap-3">
+            <div class="w-10 h-10 rounded-full bg-red-500 text-white flex items-center justify-center font-bold font-game text-lg shrink-0">4</div>
+            <div>
+              <h3 class="font-extrabold text-sm text-slate-800">방 오염 주의보! ⚠️</h3>
+              <p class="text-[11px] text-slate-500 mt-1 leading-normal">
+                몸에 해로운 [트랜스지방]이나 [당] 분류를 틀리면 해당 포털이 3초간 잠기는 디버프 패널티를 받게 됩니다.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Nickname Input Section -->
+        <div class="mt-8 max-w-sm mx-auto text-left bg-slate-50 border-2 border-[#1e293b] p-5 rounded-2xl shadow-[4px_4px_0px_#1e293b]">
+          <label for="player-name-input" class="block text-sm font-black text-slate-800 mb-2 flex items-center gap-1.5">
+            <i data-lucide="user" class="w-4 h-4 text-indigo-600"></i> 학습자 아이디 (닉네임) 입력
+          </label>
+          <input type="text" id="player-name-input" maxlength="12" placeholder="이름이나 닉네임을 입력하세요" class="w-full px-4 py-2.5 rounded-xl border-2 border-[#1e293b] font-bold focus:bg-indigo-50/50 focus:outline-none transition-all text-sm text-slate-800" />
+          <p id="player-name-warn" class="hidden text-xs text-red-500 mt-1.5 font-bold">⚠️ 도전하기 전에 이름을 입력해주세요!</p>
+        </div>
+
+        <!-- Start Trigger -->
+        <button id="btn-start" class="mt-8 px-10 py-4 bg-indigo-600 text-white rounded-2xl font-black font-game text-2xl hover:bg-indigo-700 active:scale-95 transition-all shadow-lg hover:shadow-indigo-300/50 cursor-pointer">
+          도전하기 시작! 🚀
+        </button>
+      </div>
+
+      <!-- MAIN GAMEPLAY SCREEN -->
+      <div id="game-screen" class="hidden flex-1 flex flex-col justify-between relative min-h-[580px] w-full">
+        <!-- HUD (상단 정보창) -->
+        <div class="hud-card flex flex-col md:flex-row items-center justify-between p-4 gap-4">
+          <!-- Score -->
+          <div class="flex items-center gap-3">
+            <div class="p-2.5 bg-[#4d96ff] text-white rounded-xl border-2 border-[#1e293b]">
+              <i data-lucide="star" class="w-5 h-5 fill-white"></i>
+            </div>
+            <div>
+              <div class="text-[10px] text-slate-500 font-bold uppercase tracking-wider">나의 점수</div>
+              <div class="text-xl font-black text-[#1e293b] font-game tracking-wider"><span id="score-val">0</span> 점</div>
+            </div>
+          </div>
+          
+          <!-- Timer -->
+          <div class="flex items-center gap-3">
+            <div class="p-2.5 bg-[#ffd93d] text-[#1e293b] rounded-xl border-2 border-[#1e293b]">
+              <i data-lucide="timer" class="w-5 h-5"></i>
+            </div>
+            <div class="text-center min-w-[70px]">
+              <div class="text-[10px] text-slate-500 font-bold uppercase tracking-wider">남은 시간</div>
+              <div class="text-xl font-black text-[#1e293b] font-game tracking-wider"><span id="timer-val">90</span> 초</div>
+            </div>
+          </div>
+
+          <!-- Combo Multiplier Panel -->
+          <div class="combo-badge-theme relative flex items-center gap-3 px-4 py-2" id="combo-buff-glow">
+            <div class="absolute -top-1 -right-1 flex h-3 w-3">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
+            </div>
+            <div class="text-[10px] text-[#854d0e] font-black tracking-widest font-game">COMBO x<span id="combo-val" class="text-lg">0</span></div>
+          </div>
+
+          <!-- Health / Lives -->
+          <div class="flex items-center gap-2">
+            <div class="text-right mr-1">
+              <div class="text-[10px] text-slate-500 font-bold uppercase tracking-wider">기회 (체력)</div>
+              <div class="text-xs text-slate-500 font-bold">오답 시 하트 감소</div>
+            </div>
+            <div id="lives-container" class="flex gap-1">
+              <!-- Hearts rendered via script -->
+            </div>
+          </div>
+        </div>
+
+        <!-- WARNING CONTAINER FROM THEME DESIGN -->
+        <div class="warning-container-theme mt-4 p-4 flex items-center gap-3 text-[#991b1b]">
+          <i data-lucide="alert-triangle" class="w-6 h-6 shrink-0 animate-bounce"></i>
+          <p class="text-xs font-black leading-tight">
+            ⚠️ 주의: 몸에 해로운 [당] 이나 [트랜스지방] 분류를 틀릴 경우, 3초간 해당 포털이 마비되어 잠기게 됩니다!
+          </p>
+        </div>
+
+        <!-- SPECIAL ALERTS LAYER (콤보/시너지 알림) -->
+        <div class="absolute left-1/2 top-1/4 -translate-x-1/2 -translate-y-1/2 z-30 pointer-events-none flex flex-col gap-3 items-center">
+          <!-- Combo Popup -->
+          <div id="combo-alert" class="hidden px-6 py-3 bg-orange-500 text-white font-black font-game text-2xl rounded-2xl shadow-xl border-2 border-white tracking-wider">
+            탄수화물 파워! ⚡
+          </div>
+          <!-- Synergy Popup -->
+          <div id="synergy-alert" class="hidden px-6 py-3 bg-emerald-500 text-white font-black font-game text-2xl rounded-2xl shadow-xl border-2 border-white tracking-wider flex items-center gap-2 animate-bounce">
+            <i data-lucide="sparkles" class="w-6 h-6 animate-spin"></i> 뼈 건강 강화! +500점 보너스 🦴
+          </div>
+        </div>
+
+        <!-- FALLING ZONE / CONVEYER BELT -->
+        <div id="falling-zone" class="relative flex-1 bg-slate-900/5 border-2 border-dashed border-slate-300 rounded-3xl my-6 min-h-[380px] overflow-hidden">
+          <!-- Screen hint -->
+          <div class="absolute top-2 left-1/2 -translate-x-1/2 text-slate-400/80 text-[10px] bg-white/60 px-3 py-1 rounded-full border border-slate-100 pointer-events-none font-bold">
+            식품 카드를 잡고 아래 포털(바구니)로 드래그 하세요!
+          </div>
+        </div>
+
+        <!-- Active Card Container (on top of everything, not clipped, pointer-events-none) -->
+        <div id="food-container" class="absolute inset-0 pointer-events-none z-[60]">
+          <!-- Dynamically generated falling foods cards go here -->
+        </div>
+
+        <!-- BASKETS / MAJOR PORTALS -->
+        <div id="portals-container" class="flex items-center justify-between gap-4 z-20">
+          <!-- Portals generated dynamically via script -->
+        </div>
+
+        <!-- SUB-CATEGORY SECRET ROOM POPUP OVERLAY (2-STEP TARGET) -->
+        <div id="secret-room-overlay" class="hidden absolute inset-0 bg-slate-950/80 backdrop-blur-md rounded-3xl z-50 flex flex-col items-center justify-center p-6 text-white text-center">
+          <div class="mb-4">
+            <span class="px-3 py-1 bg-indigo-600/30 text-indigo-300 border border-indigo-500/20 rounded-full text-xs font-black tracking-widest font-game uppercase">2단계 심화 비밀 방</span>
+            <h2 id="secret-portal-title" class="text-3xl font-black font-game text-indigo-300 mt-2">비타민의 하위 소분류 비밀 방</h2>
+            <p class="text-xs text-slate-400 mt-1">식품 카드를 알맞은 열쇠 구멍에 던져서 드롭하세요!</p>
+          </div>
+          
+          <!-- SECRET ROOMS GRID (Targets) -->
+          <div id="secret-room-grid" class="flex items-center justify-center gap-4 py-6 w-full">
+            <!-- Injected by JS based on selected portal -->
+          </div>
+
+          <div class="text-slate-400 text-[11px] font-semibold mt-2">
+            ※ 취소하려면 식품 카드를 빈 여백 공간으로 끌어당겨 밖으로 빼내세요.
+          </div>
+        </div>
+      </div>
+
+      <!-- RESULT SCREEN (결과 및 오늘의 식판) -->
+      <div id="result-screen" class="hidden my-auto w-full bg-white/95 border-4 border-indigo-400 rounded-3xl p-6 md:p-8 shadow-2xl animate-pop flex flex-col gap-8">
+        
+        <!-- Header -->
+        <div class="text-center">
+          <span class="px-3 py-1 bg-indigo-100 text-indigo-700 rounded-full text-xs font-black font-game uppercase tracking-wider">영양 분석 완료</span>
+          <h1 class="text-3xl font-black font-game text-indigo-800 mt-2 leading-none">오늘의 영양 소분류 성적표</h1>
+        </div>
+
+        <!-- Stats Grid (Bento style) -->
+        <div class="grid grid-cols-2 md:grid-cols-2 gap-4">
+          <div class="bg-indigo-50/50 border border-indigo-100 rounded-2xl p-4 text-center">
+            <div class="text-xs text-slate-400 font-bold">최종 점수</div>
+            <div class="text-3xl font-black text-indigo-700 font-game mt-1"><span id="total-score-val">0</span> 점</div>
+          </div>
+          <div class="bg-emerald-50/50 border border-emerald-100 rounded-2xl p-4 text-center">
+            <div class="text-xs text-slate-400 font-bold">분류 정확도</div>
+            <div class="text-3xl font-black text-emerald-700 font-game mt-1"><span id="accuracy-val">0%</span></div>
+          </div>
+        </div>
+
+        <!-- 오늘의 영양 식판 (Today's School Lunch Plate) -->
+        <div class="flex flex-col gap-3">
+          <h3 class="text-lg font-black text-slate-800 flex items-center gap-2">
+            <i data-lucide="utensils" class="w-5 h-5 text-indigo-500"></i> 오늘의 영양 식판 (정확히 분류한 식품들)
+          </h3>
+          <p class="text-xs text-slate-500 -mt-1 leading-normal">
+            균형 잡힌 점심 한 끼를 완성했는지 확인해보세요! 올바르게 분리수거된 식품들만 안전하게 식판에 담깁니다.
+          </p>
+          
+          <!-- School Tray Metal Container -->
+          <div class="lunch-tray rounded-[32px] p-6 mt-2 grid grid-cols-1 md:grid-cols-5 gap-4">
+            <div id="nutrition-plate" class="contents">
+              <!-- Dynamically rendered compartments: Rice, Soup, Meat/Protein, Veggie, Milk/Minerals -->
+            </div>
+          </div>
+        </div>
+
+        <!-- 오답 노트 (Incorrect Answers Log with correction) -->
+        <div class="flex flex-col gap-3">
+          <h3 class="text-lg font-black text-slate-800 flex items-center gap-2">
+            <i data-lucide="book-open" class="w-5 h-5 text-red-500"></i> 맞춤 피드백 오답 노트
+          </h3>
+          <p class="text-xs text-slate-500 -mt-1">
+            틀렸던 식품의 정확한 소분류 매칭 구조를 기억하고 영양 마스터가 되어보세요.
+          </p>
+          
+          <div id="incorrect-notes" class="flex flex-col gap-3 max-h-64 overflow-y-auto pr-1">
+            <!-- Incorrect item reviews injected here -->
+          </div>
+        </div>
+
+        <!-- LEADERBOARD / RANKING SECTION -->
+        <div class="flex flex-col gap-3 border-t border-slate-200/60 pt-6">
+          <h3 class="text-lg font-black text-slate-800 flex items-center gap-2">
+            <i data-lucide="trophy" class="w-5 h-5 text-amber-500"></i> 🏆 영양 마스터 명예의 전당 (실시간 랭킹)
+          </h3>
+          <p class="text-xs text-slate-500 -mt-1">
+            학교 친구들과 점수 경쟁을 해보세요! 상위 5명의 기록이 보존됩니다.
+          </p>
+          
+          <div class="bg-slate-50 border-4 border-[#1e293b] rounded-2xl overflow-hidden shadow-[4px_4px_0px_#1e293b]">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr class="bg-indigo-100 border-b-4 border-[#1e293b] text-slate-800 font-black">
+                  <th class="p-3 text-center w-16 border-r-2 border-[#1e293b]">순위</th>
+                  <th class="p-3 border-r-2 border-[#1e293b]">아이디 (닉네임)</th>
+                  <th class="p-3 text-center border-r-2 border-[#1e293b]">정확도</th>
+                  <th class="p-3 text-right">최종 점수</th>
+                </tr>
+              </thead>
+              <tbody id="leaderboard-body" class="font-bold text-slate-700">
+                <!-- Rankings injected by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Action triggers -->
+        <div class="flex justify-center mt-2">
+          <button id="btn-restart" class="px-10 py-4 bg-indigo-600 text-white rounded-2xl font-black font-game text-xl hover:bg-indigo-700 active:scale-95 transition-all shadow-lg hover:shadow-indigo-300/50 cursor-pointer flex items-center gap-2">
+            <i data-lucide="rotate-ccw" class="w-5 h-5"></i> 한 번 더 분리수거 대작전!
+          </button>
+        </div>
+
+      </div>
+
+      <!-- FOOTER FOOTNOTE -->
+      <footer class="text-center text-[10px] text-slate-400 font-medium py-4">
+        © 2026 영양소 분리수거 대작전: 마스터 클래스. 중학교 기술·가정(가정과목) 및 영양 교육용 디지털 교구. Crafted with vanilla technologies.
+      </footer>
+
+    </div>
+
+    <!-- Script connection -->
+    <script src="script.js"></script>
+  </body>
+</html>

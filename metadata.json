@@ -1,0 +1,6 @@
+{
+  "name": "영양소 분리수거 대작전: 마스터 클래스",
+  "description": "중학생을 위한 6대 영양소의 세부 소분류 매칭 2단계 확장 분류 및 기술·가정(가정과목) 교육용 게임",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
